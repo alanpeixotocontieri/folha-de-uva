@@ -137,12 +137,13 @@ header .btn{padding:.7rem 1.3rem;font-size:.92rem}
 .pratos{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
 .prato{border-radius:var(--raio);overflow:hidden;background:#fff;border:1px solid var(--linha);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
 .prato:hover{transform:translateY(-5px);box-shadow:0 26px 50px -28px rgba(18,99,103,.55)}
-.prato .img{aspect-ratio:16/7;position:relative;overflow:hidden;background:var(--verde) url(assets/padrao.jpg) center/420px}
+.prato .img{aspect-ratio:3/2;position:relative;overflow:hidden;background:var(--verde) url(assets/padrao.jpg) center/420px}
 .prato .img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .prato:hover .img img{transform:scale(1.05)}
 .prato .img .ornamento{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fff;background:rgba(18,99,103,.45)}
 .prato .img .ornamento span{font-family:'Marcellus',serif;font-size:1.45rem;padding:0 1.2rem;line-height:1.2}
-.prato .selo-p{position:absolute;top:14px;left:14px;background:var(--vinho);color:#fff;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;padding:.35rem .75rem;border-radius:999px;font-weight:500;z-index:2}
+.prato .selos{position:absolute;top:14px;left:14px;right:14px;display:flex;flex-wrap:wrap;gap:6px;z-index:2}
+.prato .selo-p{background:var(--vinho);color:#fff;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;padding:.35rem .75rem;border-radius:999px;font-weight:500;z-index:2}
 .prato .corpo{padding:1.5rem 1.5rem 1.7rem;display:flex;flex-direction:column;flex:1}
 .prato h3{font-size:1.45rem;color:var(--verde);margin-bottom:.5rem}
 .prato p{color:var(--cinza);font-size:.96rem;flex:1}
@@ -260,6 +261,9 @@ footer .copy{border-top:1px solid rgba(255,255,255,.12);padding-top:1.5rem;text-
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
 .reveal.on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.wa-float{animation:none}}
+.prato .selo-p.enc{background:#fff;color:var(--vinho)}
+.prato p b{color:var(--tinta);font-weight:500}
+.aviso-enc{margin-top:.9rem;font-size:.88rem!important;color:var(--vinho)!important;flex:0!important;padding:.55rem .8rem;background:rgba(135,19,45,.06);border-radius:8px}
 </style>
 </head>
 <body>
@@ -317,7 +321,7 @@ footer .copy{border-top:1px solid rgba(255,255,255,.12);padding-top:1.5rem;text-
     </div>
     <div class="hero-foto reveal">
       <div class="moldura"><img src="assets/fotos/fattet-de-cordeiro.jpg" alt="Fattet de cordeiro, prato premiado do Folha de Uva" onerror="this.style.display='none'"></div>
-      <div class="tag"><b>Fattet de Cordeiro</b><small>O prato premiado que virou assinatura do Chef Samir.</small></div>
+      <div class="tag"><b>Fattet de Cordeiro</b><small>O prato premiado que virou assinatura do Chef Samir. Sob encomenda.</small></div>
     </div>
   </div>
 </section>
@@ -403,56 +407,57 @@ footer .copy{border-top:1px solid rgba(255,255,255,.12);padding-top:1.5rem;text-
 
     <div class="pratos">
       <article class="prato reveal">
-        <div class="img"><div class="ornamento"><span>Charuto de Folha de Uva</span></div></div>
+        <div class="img"><div class="selos"></div><img src="assets/fotos/pratos/charuto.jpg" alt="Charuto de folha de uva" loading="lazy" style="object-position:center"></div>
         <div class="corpo">
           <h3>Charuto de Folha de Uva</h3>
           <p>O prato que dá nome à casa: folhas de uva enroladas uma a uma, recheadas com arroz e carne temperados à moda libanesa.</p>
+          
           <a class="link js-wa" data-msg="Olá, Folha de Uva! Quero provar o Charuto de Folha de Uva." href="#">Quero provar <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
         </div>
       </article>
-
       <article class="prato reveal">
-        <div class="img"><span class="selo-p">Premiado</span><div class="ornamento"><span>Fattet de Cordeiro</span></div></div>
+        <div class="img"><div class="selos"><span class="selo-p">Premiado</span><span class="selo-p enc">Sob encomenda</span></div><img src="assets/fotos/pratos/fattet.jpg" alt="Fattet de cordeiro" loading="lazy" style="object-position:center"></div>
         <div class="corpo">
           <h3>Fattet de Cordeiro</h3>
-          <p>Camadas de pão sírio crocante, cordeiro macio, coalhada e castanhas. A receita premiada que o Chef já preparou na TV.</p>
-          <a class="link js-wa" data-msg="Olá, Folha de Uva! Quero provar o Fattet de Cordeiro." href="#">Quero provar <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
+          <p>Camadas de pão sírio crocante, cordeiro macio, grão-de-bico, coalhada, pinoles e hortelã. A receita premiada que o Chef já preparou na TV.</p>
+          <p class="aviso-enc">Sob encomenda: peça com antecedência pelo WhatsApp.</p>
+          <a class="link js-wa" data-msg="Olá, Folha de Uva! Quero encomendar o Fattet de Cordeiro." href="#">Encomendar <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
         </div>
       </article>
-
       <article class="prato reveal">
-        <div class="img"><span class="selo-p">Exclusivo</span><div class="ornamento"><span>Bacalhau Mourisco</span></div></div>
+        <div class="img"><div class="selos"><span class="selo-p">Exclusivo</span><span class="selo-p enc">Sob encomenda</span></div><img src="assets/fotos/pratos/bacalhau-mourisco.jpg" alt="Bacalhau mourisco" loading="lazy" style="object-position:center 70%"></div>
         <div class="corpo">
           <h3>Bacalhau Mourisco</h3>
-          <p>Criação exclusiva da casa, que une o bacalhau às especiarias do Oriente. Só existe no Folha de Uva.</p>
-          <a class="link js-wa" data-msg="Olá, Folha de Uva! Quero provar o Bacalhau Mourisco." href="#">Quero provar <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
+          <p>Criação exclusiva da casa: lascas de bacalhau, camarões, batatas ao murro, abobrinha e grão-de-bico com especiarias do Oriente. Só existe no Folha de Uva.</p>
+          <p class="aviso-enc">Sob encomenda: peça com antecedência pelo WhatsApp.</p>
+          <a class="link js-wa" data-msg="Olá, Folha de Uva! Quero encomendar o Bacalhau Mourisco." href="#">Encomendar <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
         </div>
       </article>
-
       <article class="prato reveal">
-        <div class="img"><div class="ornamento"><span>Mussaká</span></div></div>
+        <div class="img"><div class="selos"></div><img src="assets/fotos/pratos/mussaka.jpg" alt="Mussaká" loading="lazy" style="object-position:center"></div>
         <div class="corpo">
           <h3>Mussaká</h3>
-          <p>Berinjela, carne moída e molho de tomate em camadas, assados lentamente até ganhar aquele sabor de comida de vó.</p>
+          <p>Camadas de berinjela, carne moída temperada e batata, gratinadas no forno até dourar. Sabor de comida de vó.</p>
+          
           <a class="link js-wa" data-msg="Olá, Folha de Uva! Quero provar a Mussaká." href="#">Quero provar <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
         </div>
       </article>
-
       <article class="prato reveal">
-        <div class="img"><div class="ornamento"><span>Arroz Marroquino</span></div></div>
+        <div class="img"><div class="selos"></div><img src="assets/fotos/pratos/arroz-marroquino.jpg" alt="Arroz marroquino" loading="lazy" style="object-position:center"></div>
         <div class="corpo">
           <h3>Arroz Marroquino</h3>
-          <p>Arroz perfumado com especiarias, frutas secas e amêndoas, receita que o Chef ensinou no programa Santa Receita.</p>
+          <p>Arroz temperado com especiarias, grão-de-bico, amêndoas tostadas e frango desfiado. Receita que o Chef ensinou no programa Santa Receita.</p>
+          
           <a class="link js-wa" data-msg="Olá, Folha de Uva! Quero provar o Arroz Marroquino." href="#">Quero provar <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
         </div>
       </article>
-
       <article class="prato reveal">
-        <div class="img"><span class="selo-p">Sobremesa</span><div class="ornamento"><span>Ataif</span></div></div>
+        <div class="img"><div class="selos"><span class="selo-p">Sobremesas</span><span class="selo-p enc">Sob encomenda</span></div><img src="assets/fotos/pratos/ataif-e-malabie.jpg" alt="Ataif e Malabie, sobremesas árabes" loading="lazy" style="object-position:center"></div>
         <div class="corpo">
-          <h3>Ataif</h3>
-          <p>O pastelzinho doce libanês, recheado e regado com calda perfumada. O jeito certo de fechar a refeição.</p>
-          <a class="link js-wa" data-msg="Olá, Folha de Uva! Quero provar o Ataif." href="#">Quero provar <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
+          <h3>Ataif e Malabie</h3>
+          <p><b>Ataif:</b> o pastelzinho doce libanês, recheado e regado com calda perfumada.<br><b>Malabie:</b> manjar árabe feito com leite, calda de damascos e água de flor de rosas. Conhecido como Manjar dos Deuses.</p>
+          <p class="aviso-enc">Sob encomenda: peça com antecedência pelo WhatsApp.</p>
+          <a class="link js-wa" data-msg="Olá, Folha de Uva! Quero encomendar as sobremesas Ataif e Malabie." href="#">Encomendar <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
         </div>
       </article>
     </div>
@@ -611,6 +616,10 @@ footer .copy{border-top:1px solid rgba(255,255,255,.12);padding-top:1.5rem;text-
       <details>
         <summary>A comida é libanesa de verdade?</summary>
         <p>Sim. As receitas vêm do caderno da família Cauerk, que abriu o primeiro restaurante libanês registrado no Brasil, em 1901. O Chef Samir mantém o preparo tradicional até hoje.</p>
+      </details>
+      <details>
+        <summary>Quais pratos são sob encomenda?</summary>
+        <p>O Fattet de Cordeiro, o Bacalhau Mourisco e as sobremesas Ataif e Malabie são preparados sob encomenda. Faça o pedido com antecedência pelo WhatsApp (27) 99708-6663.</p>
       </details>
       <details>
         <summary>Vocês fazem eventos e comemorações?</summary>
