@@ -167,7 +167,7 @@ header .btn{padding:.7rem 1.3rem;font-size:.92rem}
 .servicos .sec-head h2{color:#fff}
 .servicos .sec-head p{color:rgba(255,255,255,.82)}
 .servicos .eyebrow{color:#F1D9C2}
-.srv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
+.srv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
 .srv{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:var(--raio);padding:2.2rem;backdrop-filter:blur(4px);display:flex;flex-direction:column}
 .srv .num{font-family:'Marcellus',serif;font-size:.95rem;color:#F1D9C2;letter-spacing:.15em;margin-bottom:1rem}
 .srv h3{font-size:1.7rem;margin-bottom:.7rem}
@@ -176,7 +176,7 @@ header .btn{padding:.7rem 1.3rem;font-size:.92rem}
 .srv li{padding-left:1.4rem;position:relative;opacity:.9;font-size:.96rem}
 .srv li::before{content:"";position:absolute;left:0;top:.62rem;width:7px;height:7px;background:#F1D9C2;transform:rotate(45deg)}
 .srv .btn{align-self:flex-start}
-@media(max-width:800px){.srv-grid{grid-template-columns:1fr}}
+@media(max-width:960px){.srv-grid{grid-template-columns:1fr}}
 
 /* Chef */
 .chef .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:4rem;align-items:center}
@@ -485,27 +485,20 @@ footer .copy{border-top:1px solid rgba(255,255,255,.12);padding-top:1.5rem;text-
     <div class="srv-grid">
       <div class="srv reveal">
         <div class="num">01</div>
-        <h3>Para viagem e no balcão</h3>
-        <p>Comida libanesa feita na hora, para levar para casa ou comer no balcão, com o atendimento do próprio chef.</p>
-        <ul><li>De terça a domingo, das 11h às 19h</li><li>Refeição rápida, para viagem ou no balcão</li><li>Peça pelo WhatsApp</li></ul>
-        <a class="btn btn-vinho js-wa" data-msg="Olá, Folha de Uva! Gostaria de fazer um pedido para viagem." href="#"><svg><use href="#i-wa"/></svg>Fazer pedido</a>
-      </div>
-      <div class="srv reveal">
-        <div class="num">02</div>
         <h3>Eventos e comemorações</h3>
         <p>O Folha de Uva atende eventos sociais e corporativos com cardápio libanês completo.</p>
         <ul><li>Aniversários, bodas e confraternizações</li><li>Lançamentos, reuniões e eventos de empresa</li><li>Cardápio montado com o Chef</li></ul>
         <a class="btn btn-vinho js-wa" data-msg="Olá, Folha de Uva! Gostaria de um orçamento para um evento." href="#"><svg><use href="#i-wa"/></svg>Pedir orçamento</a>
       </div>
       <div class="srv reveal">
-        <div class="num">03</div>
+        <div class="num">02</div>
         <h3>Chef em Casa</h3>
         <p>O Chef Samir e sua equipe vão até a sua casa para preparar e servir um banquete libanês para seus convidados.</p>
         <ul><li>Jantares e almoços especiais</li><li>Chef e equipe de apoio no local</li><li>Experiência exclusiva e personalizada</li></ul>
         <a class="btn btn-vinho js-wa" data-msg="Olá, Folha de Uva! Tenho interesse no serviço Chef em Casa." href="#"><svg><use href="#i-wa"/></svg>Quero o Chef em casa</a>
       </div>
       <div class="srv reveal">
-        <div class="num">04</div>
+        <div class="num">03</div>
         <h3>Empório Libanês</h3>
         <p>Leve um pedaço do Líbano para casa. No mesmo endereço do restaurante funciona o Folha de Uva Empório Libanês.</p>
         <ul><li>Produtos e sabores da culinária árabe</li><li>No mesmo endereço e horário do restaurante</li><li>Consulte a disponibilidade pelo WhatsApp</li></ul>
